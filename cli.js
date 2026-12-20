@@ -13,12 +13,12 @@ const HELP = `git-activity-report [repository] [options]
   repository        project folder (default: current folder)
   -o, --out FILE    output file (default: git-report.html)
   --since DATE      only commits written on or after YYYY-MM-DD
-  --lang ar|en      report language (default: ar)
+  --lang en|ar      report language (default: en)
   --hide-names      replace contributor names with numbers
   -h, --help        show this help
 `;
 
-let lang = 'ar';
+let lang = 'en';
 
 try {
   await main(process.argv.slice(2));
@@ -57,7 +57,7 @@ function readArgs(argv) {
       options: {
         out: { type: 'string', short: 'o', default: 'git-report.html' },
         since: { type: 'string' },
-        lang: { type: 'string', default: 'ar' },
+        lang: { type: 'string', default: 'en' },
         'hide-names': { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
       },

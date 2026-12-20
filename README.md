@@ -1,46 +1,42 @@
 # git-activity-report
 
-أمر واحد يحوّل سجل Git إلى صفحة HTML واحدة يفهمها غير المبرمج.
-One command turns a Git history into a single offline HTML page.
+One command turns a Git history into a single offline HTML page that non-programmers can read.
 
-![مثال على التقرير / Sample report](docs/sample.png)
+![Sample report](docs/sample.png)
 
-الصورة من بيانات تجريبية. / The screenshot uses made-up demo data.
+The screenshot uses made-up demo data.
 
-## التشغيل / Usage
+## Usage
 
-يحتاج Node.js 22 أو أحدث، وGit. لا توجد مكتبات للتثبيت.
 Needs Node.js 22+ and Git. No dependencies.
 
 ```sh
 node cli.js path/to/project
 ```
 
-يُحفظ التقرير في `git-report.html` داخل المجلد الحالي، ويُفتح في أي متصفح دون إنترنت.
+The report is saved as `git-report.html` in the current folder and opens in any browser, offline.
 
-| الخيار / Option | المعنى / Meaning |
+| Option | Meaning |
 |---|---|
-| `-o FILE`, `--out FILE` | اسم ملف التقرير / output file |
-| `--since 2026-01-01` | التغييرات المكتوبة منذ هذا التاريخ / only commits written since |
-| `--lang ar\|en` | لغة التقرير (الافتراضي `ar`) / report language |
-| `--hide-names` | استبدال أسماء المساهمين بأرقام / number the contributors |
+| `-o FILE`, `--out FILE` | Output file |
+| `--since 2026-01-01` | Only commits written on or after this date |
+| `--lang en\|ar` | Report language: English (default) or Arabic |
+| `--hide-names` | Replace contributor names with numbers |
 
-## ما الذي يُحسب / What is counted
+## What is counted
 
-- الفرع الحالي فقط، دون commits الدمج. / Current branch only, merge commits excluded.
-- تاريخ كتابة التغيير وساعته بتوقيت كاتبه. / Author date and the author's local hour.
-- الملف الذي أُعيدت تسميته يبقى ملفاً واحداً. / A renamed file stays one file.
-- الملفات الثنائية تُحسب ضمن الملفات، لا ضمن الأسطر. / Binary files count as files, not lines.
-- لدمج اسمين للشخص نفسه استخدم [`.mailmap`](https://git-scm.com/docs/gitmailmap). / Merge duplicate names with `.mailmap`.
+- The current branch only, merge commits excluded.
+- The author date, and the author's local hour.
+- A renamed file stays one file.
+- Binary files count as files, not lines.
+- To merge two names of the same person, use [`.mailmap`](https://git-scm.com/docs/gitmailmap).
 
-## الخصوصية / Privacy
+## Privacy
 
-لا يُرسل شيء إلى أي خادم، ولا يعرض التقرير البريد الإلكتروني ولا رسائل commits.
-لكنه يعرض أسماء الملفات، و`--hide-names` لا يخفي الأسماء الواردة فيها، فراجعه قبل مشاركته.
+Nothing leaves your machine. Emails and commit messages are not shown.
+File paths are, and `--hide-names` does not hide names inside them, so review the report before sharing it.
 
-Nothing leaves your machine. Emails and commit messages are not shown. File paths are, so review before sharing.
-
-## الاختبارات / Tests
+## Tests
 
 ```sh
 npm test

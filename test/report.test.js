@@ -32,6 +32,12 @@ describe('renderHtml', () => {
     assert.ok(html.includes('<bdi>Sara'));
   });
 
+  it('is in English unless another language is asked for', async () => {
+    const stats = await hostileStats();
+    assert.ok(renderHtml(stats, { repoName: 'demo' }).includes('<html lang="en" dir="ltr">'));
+    assert.ok(renderHtml(stats, { repoName: 'demo', lang: 'ar' }).includes('<html lang="ar" dir="rtl">'));
+  });
+
   it('hides contributor names on request', async () => {
     const html = renderHtml(await hostileStats(), { repoName: 'demo', lang: 'en', hideNames: true });
     assert.ok(!html.includes('Sara'));

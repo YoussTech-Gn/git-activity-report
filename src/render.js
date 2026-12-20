@@ -7,7 +7,7 @@ export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ENTITIES[char]);
 }
 
-export function renderHtml(stats, { repoName, lang = 'ar', hideNames = false }) {
+export function renderHtml(stats, { repoName, lang = 'en', hideNames = false }) {
   const t = MESSAGES[lang];
   const number = new Intl.NumberFormat('en');
   const authors = hideNames
