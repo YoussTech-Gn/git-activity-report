@@ -1,0 +1,10 @@
+{
+  "name": "git-activity-report",
+  "version": "0.1.0",
+  "description": "Turn a Git repository's history into a single offline HTML report (Arabic / English).",
+  "type": "module",
+  "bin": { "git-activity-report": "cli.js" },
+  "files": ["cli.js", "src"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}
