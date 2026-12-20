@@ -1,5 +1,5 @@
 # git-activity-report
-
+ for funny 😅
 One command turns a Git history into a single offline HTML page that non-programmers can read.
 
 ![Sample report](docs/sample.png)
